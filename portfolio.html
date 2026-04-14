@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="portfolio-page-title">Portfolio – Resume With Devil AI</title>
+  <meta name="description" id="portfolio-meta-desc" content="Professional portfolio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="p-nav" id="p-nav">
+    <div class="p-nav-brand"><span id="nav-name">Portfolio</span><span> With Devil AI</span></div>
+    <div class="p-nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="p-nav-cta" onclick="window.open('index.html','_blank')">Build Your Resume With Devil AI →</button>
+  </nav>
+
+  <!-- HERO / ABOUT -->
+  <section class="p-hero" id="about">
+    <div class="p-hero-glow1"></div>
+    <div class="p-hero-glow2"></div>
+    <div class="p-hero-content">
+      <div class="p-avatar" id="p-avatar">?</div>
+      <h1 class="p-name" id="p-name">Your Name</h1>
+      <div class="p-title" id="p-title">Your Title</div>
+      <p class="p-summary" id="p-summary">Your professional summary will appear here.</p>
+      <div class="p-hero-links" id="p-hero-links">
+        <!-- Dynamic links -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="p-section">
+      <div class="p-section-tag">What I Know</div>
+      <h2 class="p-section-title">Skills & Technologies</h2>
+      <div class="p-skills-grid" id="p-skills-grid">
+        <!-- Dynamic -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="background:rgba(255,255,255,0.01)">
+    <div class="p-section">
+      <div class="p-section-tag">My Journey</div>
+      <h2 class="p-section-title">Work Experience</h2>
+      <div class="p-timeline" id="p-timeline">
+        <!-- Dynamic -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="p-section">
+      <div class="p-section-tag">What I've Built</div>
+      <h2 class="p-section-title">Featured Projects</h2>
+      <div class="p-projects-grid" id="p-projects-grid">
+        <!-- Dynamic -->
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" style="background:rgba(255,255,255,0.01)">
+    <div class="p-section">
+      <div class="p-section-tag">Academic Background</div>
+      <h2 class="p-section-title">Education</h2>
+      <div class="p-edu-grid" id="p-edu-grid">
+        <!-- Dynamic -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTS & ACHIEVEMENTS -->
+  <section id="achievements" class="p-certs-section" style="display:none">
+    <div class="p-section">
+      <div class="p-section-tag">Recognition</div>
+      <h2 class="p-section-title">Certifications & Achievements</h2>
+      <div class="p-certs-grid" id="p-certs-grid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="p-section">
+      <div class="p-section-tag">Get In Touch</div>
+      <h2 class="p-section-title">Let's Connect</h2>
+      <div class="p-contact-wrap">
+        <div class="p-contact-glow"></div>
+        <p>I'm currently open to new opportunities and collaborations. Feel free to reach out!</p>
+        <div class="p-contact-links" id="p-contact-links">
+          <!-- Dynamic -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="p-footer">
+    <p>Built with <strong>Resume With Devil AI</strong> · <a href="index.html" style="color:#00d4ff">Create Your Own Portfolio →</a></p>
+  </footer>
+
+  <script>
+    // Load and render portfolio from localStorage
+    const data = JSON.parse(localStorage.getItem('resumeData') || '{}');
+    const p = data.personal || {};
+    const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    // ── Default contact email (always shown as fallback) ──
+    const DEFAULT_EMAIL = 'ritikroy71048@gmail.com';
+    const contactEmail = p.email || DEFAULT_EMAIL;
+
+    // Page meta
+    document.title = (p.name || 'Portfolio') + ' – Portfolio';
+    document.getElementById('portfolio-page-title').textContent = (p.name || 'Portfolio') + ' – Portfolio';
+    document.getElementById('portfolio-meta-desc').content = p.summary || 'Professional portfolio';
+
+    // Nav name
+    document.getElementById('nav-name').textContent = (p.name || 'Portfolio').split(' ')[0];
+
+    // Hero
+    const initials = (p.name || 'R').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    document.getElementById('p-avatar').textContent = initials;
+    document.getElementById('p-name').textContent = p.name || '';
+    document.getElementById('p-title').textContent = p.title || '';
+    document.getElementById('p-summary').textContent = p.summary || '';
+
+    // Hero links
+    const linksHtml = [
+      `<a class="p-link-btn" href="mailto:${esc(contactEmail)}">✉ Email Me</a>`,
+      p.linkedin && `<a class="p-link-btn" href="${esc(p.linkedin)}" target="_blank">🔗 LinkedIn</a>`,
+      p.github && `<a class="p-link-btn" href="${esc(p.github)}" target="_blank">⌨ GitHub</a>`,
+      `<a class="p-link-btn primary" href="index.html" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download Resume</a>`
+    ].filter(Boolean).join('');
+    document.getElementById('p-hero-links').innerHTML = linksHtml;
+
+    // Skills
+    const skills = data.skills || {};
+    const skillGroups = [
+      { label: 'Technical Skills', items: skills.technical || [] },
+      { label: 'Tools & Platforms', items: skills.tools || [] },
+      { label: 'Soft Skills', items: skills.soft || [] },
+      { label: 'Languages', items: skills.languages || [] }
+    ].filter(g => g.items.length);
+
+    const skillsGrid = document.getElementById('p-skills-grid');
+    if (skillGroups.length) {
+      skillsGrid.innerHTML = skillGroups.map(g => `
+        <div class="p-skill-group p-reveal">
+          <div class="p-skill-group-label">${esc(g.label)}</div>
+          <div class="p-skill-tags">
+            ${g.items.map(s => `<span class="p-skill-tag">${esc(s)}</span>`).join('')}
+          </div>
+        </div>`).join('');
+    } else {
+      document.getElementById('skills').style.display = 'none';
+    }
+
+    // Experience
+    const expItems = data.experience || [];
+    const timeline = document.getElementById('p-timeline');
+    if (expItems.length) {
+      timeline.innerHTML = expItems.map(e => {
+        const bullets = e.description ? e.description.split('\n').map(l => l.trim()).filter(l => l).map(l => l.replace(/^[•\-\*]\s*/,'')) : [];
+        return `
+        <div class="p-exp-item p-reveal">
+          <div class="p-exp-card">
+            <div class="p-exp-header">
+              <div class="p-exp-role">${esc(e.role)}</div>
+              <div class="p-exp-dates">${esc(e.start)}${e.end ? ' – ' + esc(e.end) : ''}</div>
+            </div>
+            <div class="p-exp-company">${esc(e.company)}</div>
+            ${bullets.length
+              ? `<ul class="p-exp-bullets">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`
+              : `<div class="p-exp-desc">${esc(e.description)}</div>`}
+          </div>
+        </div>`;
+      }).join('');
+    } else {
+      document.getElementById('experience').style.display = 'none';
+    }
+
+    // Projects
+    const projItems = data.projects || [];
+    const projGrid = document.getElementById('p-projects-grid');
+    if (projItems.length) {
+      projGrid.innerHTML = projItems.map(proj => `
+        <div class="p-project-card p-reveal">
+          <div class="p-project-name">${esc(proj.name)}</div>
+          <div class="p-project-desc">${esc(proj.description)}</div>
+          ${proj.tech ? `<div class="p-project-tech">${proj.tech.split(',').map(t=>`<span class="p-project-tech-tag">${esc(t.trim())}</span>`).join('')}</div>` : ''}
+          ${proj.url ? `<a class="p-project-link" href="${esc(proj.url)}" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            View Project
+          </a>` : ''}
+        </div>`).join('');
+    } else {
+      document.getElementById('projects').style.display = 'none';
+    }
+
+    // Education
+    const eduItems = data.education || [];
+    const eduGrid = document.getElementById('p-edu-grid');
+    if (eduItems.length) {
+      eduGrid.innerHTML = eduItems.map(e => `
+        <div class="p-edu-card p-reveal">
+          <div class="p-edu-degree">${esc(e.degree)}${e.field ? ' in ' + esc(e.field) : ''}</div>
+          <div class="p-edu-school">${esc(e.institution)}</div>
+          <div class="p-edu-dates">${esc(e.start)}${e.end ? ' – ' + esc(e.end) : ''}${e.gpa ? ' · GPA ' + esc(e.gpa) : ''}</div>
+        </div>`).join('');
+    } else {
+      document.getElementById('education').style.display = 'none';
+    }
+
+    // Certs & Achievements
+    const allCerts = [...(data.certifications || []), ...(data.achievements || [])];
+    if (allCerts.length) {
+      document.getElementById('achievements').style.display = '';
+      const icons = ['🏆', '🎖️', '📜', '🌟', '🥇', '🎗️'];
+      document.getElementById('p-certs-grid').innerHTML = allCerts.map((c, i) => `
+        <div class="p-cert-card p-reveal">
+          <div class="p-cert-icon">${icons[i % icons.length]}</div>
+          <div class="p-cert-text">${esc(c)}</div>
+        </div>`).join('');
+    }
+
+    // Contact
+    const contactLinks = [
+      `<a class="p-contact-item" href="mailto:${esc(contactEmail)}"><span>✉</span>${esc(contactEmail)}</a>`,
+      p.phone && `<a class="p-contact-item" href="tel:${esc(p.phone)}"><span>📞</span>${esc(p.phone)}</a>`,
+      p.location && `<div class="p-contact-item"><span>📍</span>${esc(p.location)}</div>`,
+      p.linkedin && `<a class="p-contact-item" href="${esc(p.linkedin)}" target="_blank"><span>🔗</span>LinkedIn</a>`,
+      p.github && `<a class="p-contact-item" href="${esc(p.github)}" target="_blank"><span>⌨</span>GitHub</a>`
+    ].filter(Boolean).join('');
+    document.getElementById('p-contact-links').innerHTML = contactLinks;
+
+    // Reveal animations
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.p-reveal').forEach(el => observer.observe(el));
+
+    // Nav scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('p-nav').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // If no data, show a message
+    if (!p.name) {
+      document.querySelector('.p-hero-content').innerHTML = `
+        <div style="text-align:center;padding:60px 20px">
+          <div style="font-size:60px;margin-bottom:20px">🚀</div>
+          <h1 style="font-size:32px;font-weight:700;margin-bottom:12px;font-family:'Space Grotesk',sans-serif">Portfolio Not Generated Yet</h1>
+          <p style="color:#8096ba;font-size:16px;margin-bottom:28px;max-width:400px">Fill out the resume builder form first, then click "View Portfolio" to see your portfolio here.</p>
+          <a class="p-link-btn primary" href="index.html" style="display:inline-flex">← Build Your Resume First</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>
